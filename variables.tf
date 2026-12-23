@@ -84,10 +84,10 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.group_without_members : (
-        v.dynamic_membership == null || (length(v.dynamic_membership.rule) <= 3072)
+        v.dynamic_membership == null || (length(v.dynamic_membership.rule) >= 0 && length(v.dynamic_membership.rule) <= 3072)
       )
     ])
-    error_message = "must be at most 3072 characters"
+    error_message = "must be between 0 and 3072 characters"
   }
   validation {
     condition = alltrue([
